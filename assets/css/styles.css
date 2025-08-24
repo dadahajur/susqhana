@@ -1,0 +1,455 @@
+/*
+  styles.css
+  Harrisburg SAP Solutions
+  ---
+  This stylesheet provides a consistent and responsive design for the entire
+  Harrisburg SAP Solutions website, including the Homepage, Services, About,
+  and Contact pages.
+*/
+
+/* ------------------------------------------------------------------
+   1. Global Styles & Variables
+   ------------------------------------------------------------------ */
+
+/* :root contains the color palette and font definitions for easy updates. */
+:root {
+    --primary-color: #005B99;    /* Main brand blue */
+    --secondary-color: #E6F0FA;  /* Light blue for backgrounds */
+    --text-color-dark: #333333; /* Dark text for high contrast */
+    --text-color-light: #666666; /* Lighter gray for paragraphs */
+    --white-color: #FFFFFF;
+    --border-color: #DDDDDD;
+    --error-color: #d9534f;
+    --success-color: #5cb85c;
+    --heading-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    --body-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Basic reset and body styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    line-height: 1.7;
+    color: var(--text-color-light);
+    background-color: var(--white-color);
+}
+
+/* Container class to center content */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+h1 { font-size: 2.8rem; line-height: 1.2; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.5rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #003f69; /* Darker shade of primary blue */
+}
+
+/* ------------------------------------------------------------------
+   2. Header & Navigation
+   ------------------------------------------------------------------ */
+
+.main-header {
+    background-color: var(--white-color);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.main-nav ul li {
+    margin-left: 2.5rem;
+}
+
+.main-nav ul li a {
+    font-weight: 600;
+    color: var(--text-color-dark);
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.main-nav ul li a.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none; /* Hidden on desktop */
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+/* ------------------------------------------------------------------
+   3. Hero Section (Homepage)
+   ------------------------------------------------------------------ */
+
+.hero {
+    background-color: var(--secondary-color);
+    color: var(--text-color-dark);
+    padding: 6rem 0;
+    text-align: center;
+}
+
+.hero h1 {
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+    color: var(--text-color-light);
+}
+
+/* Generic button style for CTAs */
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 0.8rem 2.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+    background-color: #003f69; /* Darker blue */
+    color: var(--white-color);
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------
+   4. Service Cards / Expertise Section
+   ------------------------------------------------------------------ */
+
+.expertise, .services-content {
+    padding: 4rem 0;
+}
+
+.expertise-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.expertise-card {
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    flex: 1;
+    max-width: 350px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.expertise-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.expertise-card h3 {
+    font-size: 1.4rem;
+}
+
+/* ------------------------------------------------------------------
+   5. Page-Specific Sections (Services, About, Contact)
+   ------------------------------------------------------------------ */
+
+/* Shared Page Header for Services, About, Contact */
+.page-header {
+    background-color: var(--secondary-color);
+    padding: 3rem 0;
+    text-align: center;
+}
+
+/* Services Page */
+.service-item {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 3rem;
+    padding: 2.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.service-item ul {
+    list-style: none;
+    padding-left: 1rem;
+    margin: 1.5rem 0;
+}
+
+.service-item ul li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.service-item ul li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* About Page */
+.about-content {
+    padding: 4rem 0;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.mission-statement {
+    background-color: var(--secondary-color);
+    border-left: 5px solid var(--primary-color);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* Contact Page */
+.contact-section {
+    padding: 4rem 0;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+}
+
+.contact-info strong {
+    display: block;
+    color: var(--primary-color);
+    margin-bottom: 0.25rem;
+}
+
+/* Contact Form */
+.contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color-dark);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 91, 153, 0.2);
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+#form-message {
+    margin-top: 1rem;
+    font-weight: bold;
+    padding: 1rem;
+    border-radius: 5px;
+    display: none; /* Hidden by default */
+}
+#form-message.error {
+    background-color: #f8d7da;
+    color: var(--error-color);
+    display: block;
+}
+#form-message.success {
+    background-color: #d4edda;
+    color: var(--success-color);
+    display: block;
+}
+
+/* ------------------------------------------------------------------
+   6. Footer
+   ------------------------------------------------------------------ */
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 3rem 0;
+    text-align: center;
+}
+
+.main-footer a {
+    color: var(--white-color);
+}
+
+.main-footer a:hover {
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 1.5rem;
+}
+
+/* ------------------------------------------------------------------
+   7. Responsive Design
+   ------------------------------------------------------------------ */
+
+/* Tablet and smaller desktops */
+@media (max-width: 992px) {
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 2rem; }
+
+    .about-grid, .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        order: -1; /* Move image above text on smaller screens */
+        margin-bottom: 2rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.75rem; }
+
+    .main-nav ul {
+        display: none; /* Hide nav links */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Position below header */
+        left: 0;
+        width: 100%;
+        background-color: var(--white-color);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .main-nav ul.active {
+        display: flex; /* Show when JS adds 'active' class */
+    }
+
+    .main-nav ul li {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .main-nav ul li a {
+        display: block;
+        padding: 1rem;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .menu-toggle {
+        display: block; /* Show hamburger menu icon */
+    }
+
+    .expertise-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}

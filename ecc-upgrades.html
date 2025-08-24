@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECC Upgrades & Migration | Sakinup Consulting</title>
+    <style>
+        :root {
+            --primary-color: #005B99;
+            --secondary-color: #E6F0FA;
+            --text-color: #333333;
+            --white-color: #ffffff;
+            --heading-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --body-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); line-height: 1.7; color: var(--text-color); background-color: var(--white-color); }
+        .container { width: 90%; max-width: 900px; margin: 0 auto; }
+        h1, h2 { font-family: var(--heading-font); font-weight: 700; color: var(--primary-color); }
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 1.8rem; margin-top: 2rem; margin-bottom: 1rem; }
+        .main-header { background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        .main-header .container { max-width: 1100px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary-color); text-decoration: none; }
+        .main-nav ul { display: flex; list-style: none; }
+        .main-nav ul li { margin-left: 2rem; }
+        .main-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 600; }
+        .main-nav ul li a:hover, .main-nav ul li a.active { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--primary-color); }
+        .page-header { background-color: var(--secondary-color); padding: 3rem 0; text-align: center; margin-bottom: 3rem; }
+        .service-detail-content p { margin-bottom: 1rem; }
+        .service-detail-content ul { list-style-position: inside; padding-left: 1rem; margin-bottom: 1.5rem; }
+        .main-footer { background-color: var(--primary-color); color: var(--white-color); padding: 2rem 0; text-align: center; margin-top: 4rem; }
+        .main-footer .contact-info p { margin: 0.5rem 0; }
+        .main-footer .contact-info a { color: var(--white-color); text-decoration: none; }
+        .main-footer .contact-info a:hover { text-decoration: underline; }
+        .footer-bottom { font-size: 0.9rem; opacity: 0.9; }
+        .footer-legal-links { margin-top: 1rem; }
+        .footer-legal-links a { color: var(--white-color); text-decoration: none; margin: 0 10px; }
+        .footer-legal-links a:hover { text-decoration: underline; }
+        .footer-legal-links span { margin: 0 5px; opacity: 0.7; }
+        @media (max-width: 768px) {
+            .main-nav ul { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; width: 100%; background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .main-nav ul.active { display: flex; }
+            .main-nav ul li { margin: 0; width: 100%; text-align: center; }
+            .main-nav ul li a { display: block; padding: 1rem; border-bottom: 1px solid #eee; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">Sakinup Consulting</a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">&#9776;</button>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>ECC Upgrades & Migration</h1>
+            </div>
+        </section>
+        <section class="service-detail-content">
+            <div class="container">
+                <h2>Modernize Your SAP ECC Environment</h2>
+                <p>Your SAP ECC system is the backbone of your business operations. Our upgrade and migration services are designed to enhance its functionality, improve performance, and ensure it remains a powerful asset for years to come. We help you leverage the latest enhancement packs (EHPs) and explore strategic cloud migrations.</p>
+
+                <h2>Our Upgrade and Migration Services</h2>
+                <p>We provide a comprehensive service to ensure your ECC system evolves with your business:</p>
+                <ul>
+                    <li><strong>EHP Upgrades:</strong> We manage the technical upgrade to the latest enhancement packs, unlocking new functionalities and ensuring continued vendor support.</li>
+                    <li><strong>Database Migration:</strong> We can migrate your ECC system to a more powerful database, such as SAP HANA, to dramatically improve performance and prepare for a future S/4HANA transition.</li>
+                    <li><strong>Cloud Migration:</strong> Move your SAP ECC system to a public or private cloud environment (e.g., AWS, Azure) to reduce infrastructure costs, improve scalability, and enhance security.</li>
+                </ul>
+
+                <h2>The Benefits of Modernizing ECC</h2>
+                <p>Upgrading or migrating your SAP ECC system offers significant advantages:</p>
+                <ul>
+                    <li><strong>Improved Performance:</strong> Experience faster reporting and transaction processing.</li>
+                    <li><strong>Enhanced Functionality:</strong> Access new features and business processes included in the latest enhancement packs.</li>
+                    <li><strong>Lower Total Cost of Ownership (TCO):</strong> Reduce hardware and maintenance costs by moving to the cloud.</li>
+                    <li><strong>Future-Ready Platform:</strong> A modernized ECC system is a critical stepping stone for an eventual move to S/4HANA.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+            <div class="contact-info">
+                <p>Email: <a href="mailto:info@sakinupconsulting.com">info@sakinupconsulting.com</a> | Phone: <a href="tel:+17175551234">(717) 555-1234</a></p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sakinup Consulting. All Rights Reserved. | Harrisburg, PA</p>
+                <div class="footer-legal-links">
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <span>|</span>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

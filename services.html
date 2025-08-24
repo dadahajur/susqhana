@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Susqhana Consulting Firm</title>
+    <style>
+        :root {
+            --primary-color: #0066FF;
+            --secondary-color: #F0F4FF;
+            --dark-blue-color: #1A2B4D;
+            --text-color: #333333;
+            --white-color: #ffffff;
+            --heading-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --body-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: var(--body-font); 
+            line-height: 1.6; 
+            color: var(--text-color); 
+            background-color: var(--white-color);
+        }
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+        h1, h2, h3 { font-family: var(--heading-font); font-weight: 700; color: var(--dark-blue-color); }
+        .main-header { background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        .main-header .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--dark-blue-color); text-decoration: none; }
+        .main-nav ul { display: flex; list-style: none; }
+        .main-nav ul li { margin-left: 2rem; }
+        .main-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 600; }
+        .main-nav ul li a:hover, .main-nav ul li a.active { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--dark-blue-color); }
+        
+        .page-header {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--dark-blue-color);
+            margin-bottom: 0.5rem;
+        }
+        .page-header p {
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-portfolio {
+            padding: 5rem 0;
+            text-align: center;
+        }
+        .services-portfolio h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .services-portfolio > p {
+            max-width: 700px;
+            margin: 0 auto 3rem auto;
+            color: #666;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: left;
+        }
+        .service-card {
+            background-color: var(--white-color);
+            border: 1px solid #e8e8e8;
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .service-icon {
+            background-color: var(--secondary-color);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .service-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--primary-color);
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark-blue-color);
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        .learn-more-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .learn-more-link:hover {
+            text-decoration: underline;
+        }
+
+        .why-us-section {
+            padding: 5rem 0;
+            background-color: var(--secondary-color);
+        }
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .why-us-image img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .why-us-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .why-us-content p {
+            margin-bottom: 1.5rem;
+        }
+        .why-us-content ul {
+            list-style: none;
+        }
+        .why-us-content ul li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .why-us-content ul li svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .cta-section {
+            padding: 5rem 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+        }
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white-color);
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        
+        .main-footer { background-color: var(--dark-blue-color); color: #a9b3c6; padding: 4rem 0 0; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; padding-bottom: 3rem; }
+        .footer-col h4 { color: var(--white-color); font-size: 1.1rem; margin-bottom: 1rem; }
+        .footer-col p { margin-bottom: 1.5rem; line-height: 1.7; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.8rem; }
+        .footer-col ul li a { color: #a9b3c6; text-decoration: none; }
+        .footer-col ul li a:hover { color: var(--white-color); }
+        .social-icons a { margin-right: 1rem; }
+        .social-icons svg { fill: #a9b3c6; width: 24px; height: 24px; }
+        .social-icons a:hover svg { fill: var(--white-color); }
+        .footer-bottom { border-top: 1px solid #3a4a6b; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; }
+        .footer-legal-links a { color: #a9b3c6; text-decoration: none; margin-left: 1.5rem; }
+        .footer-legal-links a:hover { color: var(--white-color); }
+        
+        #chat-toggle { position: fixed; bottom: 20px; right: 20px; background-color: var(--primary-color); color: white; width: 60px; height: 60px; border-radius: 50%; border: none; font-size: 24px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; z-index: 1001; }
+        #chat-window { display: none; position: fixed; bottom: 90px; right: 20px; width: 350px; max-width: 90vw; height: 500px; background-color: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); flex-direction: column; z-index: 1001; }
+        .chat-header { background-color: var(--dark-blue-color); color: white; padding: 1rem; border-top-left-radius: 10px; border-top-right-radius: 10px; }
+        .chat-history { flex-grow: 1; padding: 1rem; overflow-y: auto; }
+        .chat-message { max-width: 80%; padding: 0.7rem; border-radius: 10px; margin-bottom: 0.7rem; line-height: 1.4; }
+        .user-message { background-color: var(--secondary-color); color: var(--text-color); margin-left: auto; }
+        .ai-message { background-color: #f1f1f1; color: var(--text-color); }
+        .chat-input-form { display: flex; padding: 1rem; border-top: 1px solid #eee; }
+        #chat-input { flex-grow: 1; border: 1px solid #ccc; border-radius: 5px; padding: 0.5rem; }
+        #chat-send-btn { background-color: var(--primary-color); color: white; border: none; border-radius: 5px; padding: 0.5rem 1rem; margin-left: 0.5rem; cursor: pointer; }
+        .loader { border: 4px solid #f3f3f3; border-radius: 50%; border-top: 4px solid var(--primary-color); width: 20px; height: 20px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 992px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .why-us-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .main-nav ul { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; width: 100%; background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .main-nav ul.active { display: flex; }
+            .main-nav ul li { margin: 0; width: 100%; text-align: center; }
+            .main-nav ul li a { display: block; padding: 1rem; border-bottom: 1px solid #eee; }
+            .menu-toggle { display: block; }
+            .services-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .footer-legal-links { margin-top: 1rem; }
+            .footer-legal-links a { margin: 0 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">Susqhana Consulting Firm</a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">&#9776;</button>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Our Services</h1>
+                <p>We provide comprehensive SAP solutions to drive growth and efficiency in your business.</p>
+            </div>
+        </section>
+
+        <section class="services-portfolio">
+            <div class="container">
+                <h2>Our Comprehensive SAP Services Portfolio</h2>
+                <p>We offer a full spectrum of SAP services designed to meet the unique challenges of your enterprise. From initial implementation to ongoing support, our expert team is dedicated to your success.</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" /></svg>
+                        </div>
+                        <h3>S/4HANA Implementation</h3>
+                        <p>End-to-end implementation of SAP S/4HANA to modernize your ERP capabilities and drive digital transformation.</p>
+                        <a href="s4hana-implementation.html" class="learn-more-link">Learn More &rarr;</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75H6.812a2.25 2.25 0 00-2.248 2.047L3.75 21h16.5l-.814-15.203A2.25 2.25 0 0017.188 3.75H15M12 9.75v6.75m-3-6.75v6.75m6-6.75v6.75" /></svg>
+                        </div>
+                        <h3>ECC Upgrades & Migration</h3>
+                        <p>Keep your SAP ECC system powerful with seamless upgrades and strategic migrations to cloud platforms.</p>
+                        <a href="ecc-upgrades.html" class="learn-more-link">Learn More &rarr;</a>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+                        </div>
+                        <h3>R/3 Support & Maintenance</h3>
+                        <p>Extend the life of your reliable SAP R/3 system with our dedicated support and optimization services.</p>
+                        <a href="r3-support.html" class="learn-more-link">Learn More &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why-us-section">
+            <div class="container">
+                <div class="why-us-grid">
+                    <div class="why-us-image">
+                        <img src="https://placehold.co/600x400/F0F4FF/1A2B4D?text=Expert+Team" alt="Team of consultants collaborating">
+                    </div>
+                    <div class="why-us-content">
+                        <h2>Why Choose Us</h2>
+                        <p>Our agile, expert-driven approach ensures you receive tailored solutions that meet your specific business needs without the overhead of larger firms.</p>
+                        <ul>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Certified SAP professionals with years of hands-on experience.</span></li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Cost-effective solutions tailored to your budget and goals.</span></li>
+                            <li><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Dedicated to empowering growing businesses with powerful technology.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Transform Your Business?</h2>
+                <p>Let's discuss how our SAP expertise can help you achieve your goals. Contact us today for a free, no-obligation consultation.</p>
+                <a href="contact.html" class="cta-button">Get in Touch</a>
+            </div>
+        </section>
+    </main>
+
+    <button id="chat-toggle">💬</button>
+    <div id="chat-window">
+        <div class="chat-header">
+            <h3>Kin Bot</h3>
+            <p style="font-size: 0.8rem; color: #f1f1f1; margin:0;">Ask me anything!</p>
+        </div>
+        <div class="chat-history" id="chat-history"><div class="chat-message ai-message">Hi, I am Kin. How can I help you today?</div></div>
+        <form class="chat-input-form" id="chat-form">
+            <input type="text" id="chat-input" placeholder="Type your question..." autocomplete="off">
+            <button type="submit" id="chat-send-btn">Send</button>
+        </form>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Susqhana Consulting Firm</h4>
+                    <p>Your trusted partner for SAP transformation excellence. Delivering proven results through innovative solutions.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24"><path d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.39.106-.803.163-1.227.163-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.323 4.51 2.093 7.14 2.093 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z"/></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="s4hana-implementation.html">S/4HANA Implementation</a></li>
+                        <li><a href="ecc-upgrades.html">ECC Upgrades</a></li>
+                        <li><a href="r3-support.html">R/3 Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="contact.html">Get in Touch</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Susqhana Consulting Firm. All Rights Reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                    <a href="terms-of-service.html">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', () => navMenu.classList.toggle('active'));
+            }
+
+            const chatToggle = document.getElementById('chat-toggle');
+            const chatWindow = document.getElementById('chat-window');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatHistory = document.getElementById('chat-history');
+            if (chatToggle) {
+                chatToggle.addEventListener('click', () => {
+                    chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+                });
+            }
+            if (chatForm) {
+                chatForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const userMessage = chatInput.value.trim();
+                    if (userMessage === '') return;
+                    appendMessage(userMessage, 'user-message');
+                    chatInput.value = '';
+                    appendMessage('<div class="loader"></div>', 'ai-message', true);
+                    const context = "You are a friendly and helpful FAQ assistant for Susqhana Consulting Firm, an SAP consulting firm. Your services include S/4HANA Implementation, ECC Upgrades, and R/3 Support. Keep your answers concise and professional. Answer the user's question based on this context.";
+                    const prompt = `${context} Question: "${userMessage}"`;
+                    try {
+                        const aiResponse = await callGeminiWithBackoff(prompt);
+                        document.querySelector('.ai-message .loader').parentElement.remove();
+                        appendMessage(aiResponse, 'ai-message');
+                    } catch (error) {
+                        console.error("Error calling Gemini API for chat:", error);
+                        document.querySelector('.ai-message .loader').parentElement.remove();
+                        appendMessage('I\'m sorry, I\'m having trouble connecting right now. Please try again in a moment.', 'ai-message');
+                    }
+                });
+            }
+            function appendMessage(content, className, isHTML = false) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('chat-message', className);
+                if (isHTML) { messageElement.innerHTML = content; } 
+                else { messageElement.textContent = content; }
+                chatHistory.appendChild(messageElement);
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+            async function callGeminiWithBackoff(prompt, maxRetries = 3) {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+                for (let i = 0; i < maxRetries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                        const result = await response.json();
+                        if (result.candidates?.[0]?.content?.parts?.[0]?.text) { return result.candidates[0].content.parts[0].text; } 
+                        else { throw new Error('Invalid response structure from Gemini API'); }
+                    } catch (error) {
+                        console.error(`Attempt ${i + 1} failed. Retrying in ${Math.pow(2, i)}s...`, error);
+                        if (i === maxRetries - 1) throw error;
+                        await new Promise(resolve => setTimeout(resolve, Math.pow(2, i) * 1000));
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

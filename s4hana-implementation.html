@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S/4HANA Implementation | Sakinup Consulting</title>
+    <style>
+        :root {
+            --primary-color: #005B99;
+            --secondary-color: #E6F0FA;
+            --text-color: #333333;
+            --white-color: #ffffff;
+            --heading-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            --body-font: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--body-font); line-height: 1.7; color: var(--text-color); background-color: var(--white-color); }
+        .container { width: 90%; max-width: 900px; margin: 0 auto; }
+        h1, h2 { font-family: var(--heading-font); font-weight: 700; color: var(--primary-color); }
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 1.8rem; margin-top: 2rem; margin-bottom: 1rem; }
+        .main-header { background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; }
+        .main-header .container { max-width: 1100px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--primary-color); text-decoration: none; }
+        .main-nav ul { display: flex; list-style: none; }
+        .main-nav ul li { margin-left: 2rem; }
+        .main-nav ul li a { text-decoration: none; color: var(--text-color); font-weight: 600; }
+        .main-nav ul li a:hover, .main-nav ul li a.active { color: var(--primary-color); }
+        .menu-toggle { display: none; font-size: 1.5rem; background: none; border: none; cursor: pointer; color: var(--primary-color); }
+        .page-header { background-color: var(--secondary-color); padding: 3rem 0; text-align: center; margin-bottom: 3rem; }
+        .service-detail-content ul { list-style-position: inside; padding-left: 1rem; margin-bottom: 1.5rem; }
+        .service-detail-content p { margin-bottom: 1rem; }
+        .main-footer { background-color: var(--primary-color); color: var(--white-color); padding: 2rem 0; text-align: center; margin-top: 4rem; }
+        .main-footer .contact-info p { margin: 0.5rem 0; }
+        .main-footer .contact-info a { color: var(--white-color); text-decoration: none; }
+        .main-footer .contact-info a:hover { text-decoration: underline; }
+        .footer-bottom { font-size: 0.9rem; opacity: 0.9; }
+        .footer-legal-links { margin-top: 1rem; }
+        .footer-legal-links a { color: var(--white-color); text-decoration: none; margin: 0 10px; }
+        .footer-legal-links a:hover { text-decoration: underline; }
+        .footer-legal-links span { margin: 0 5px; opacity: 0.7; }
+        @media (max-width: 768px) {
+            .main-nav ul { display: none; flex-direction: column; position: absolute; top: 65px; left: 0; width: 100%; background-color: var(--white-color); box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+            .main-nav ul.active { display: flex; }
+            .main-nav ul li { margin: 0; width: 100%; text-align: center; }
+            .main-nav ul li a { display: block; padding: 1rem; border-bottom: 1px solid #eee; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">Sakinup Consulting</a>
+            <nav class="main-nav">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">&#9776;</button>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>SAP S/4HANA Implementation</h1>
+            </div>
+        </section>
+        <section class="service-detail-content">
+            <div class="container">
+                <h2>Our Approach to S/4HANA Implementation</h2>
+                <p>Transitioning to SAP S/4HANA is a significant step towards digital transformation. At Sakinup Consulting, we provide a structured, end-to-end implementation service designed to minimize disruption and maximize your return on investment. Our approach is tailored to the unique needs of small and mid-sized businesses.</p>
+                
+                <h2>Phase 1: Discovery and Planning</h2>
+                <p>Every successful project begins with a solid plan. We work closely with your team to:</p>
+                <ul>
+                    <li>Conduct a thorough assessment of your existing systems and business processes.</li>
+                    <li>Define the project scope, objectives, and key performance indicators (KPIs).</li>
+                    <li>Develop a detailed project roadmap, timeline, and budget.</li>
+                    <li>Choose the right deployment model: on-premise, cloud, or hybrid.</li>
+                </ul>
+
+                <h2>Phase 2: Design and Configuration</h2>
+                <p>In this phase, we translate the plan into a functional system design. Our experts will:</p>
+                <ul>
+                    <li>Design the S/4HANA solution architecture based on your specific requirements.</li>
+                    <li>Configure the system modules (e.g., Finance, Logistics, Sales) to align with your business processes.</li>
+                    <li>Develop custom applications and extensions if needed, using modern Fiori UX principles.</li>
+                </ul>
+
+                <h2>Phase 3: Data Migration and Testing</h2>
+                <p>We ensure a seamless transition of your valuable data and rigorously test the system to guarantee performance.</p>
+                <ul>
+                    <li>Execute a secure and accurate data migration from your legacy systems to S/4HANA.</li>
+                    <li>Conduct comprehensive testing cycles, including unit testing, integration testing, and user acceptance testing (UAT).</li>
+                    <li>Address and resolve any issues to ensure the system is stable and ready for launch.</li>
+                </ul>
+
+                <h2>Phase 4: Go-Live and Support</h2>
+                <p>Our support doesn't end at launch. We provide robust post-implementation services to ensure a smooth adoption.</p>
+                <ul>
+                    <li>Manage the cutover and go-live process for a seamless transition.</li>
+                    <li>Provide end-user training to ensure your team is proficient with the new system.</li>
+                    <li>Offer post-go-live support and optimization services to help you get the most out of S/4HANA.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+        <div class="container">
+             <div class="contact-info">
+                <p>Email: <a href="mailto:info@sakinupconsulting.com">info@sakinupconsulting.com</a> | Phone: <a href="tel:+17175551234">(717) 555-1234</a></p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sakinup Consulting. All Rights Reserved. | Harrisburg, PA</p>
+                <div class="footer-legal-links">
+                    <a href="terms-of-service.html">Terms of Service</a>
+                    <span>|</span>
+                    <a href="privacy-policy.html">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const navMenu = document.getElementById('nav-menu');
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
